@@ -1,0 +1,76 @@
+{
+  "name": "@nandoblanco/opencode-usage-balance",
+  "version": "0.1.0",
+  "description": "Live provider balances and quota dashboard for OpenCode V2.",
+  "keywords": [
+    "opencode",
+    "opencode-plugin",
+    "tokens",
+    "usage",
+    "quotas",
+    "analytics",
+    "sqlite",
+    "bm25",
+    "tui",
+    "opentui"
+  ],
+  "license": "MIT",
+  "author": "Fernando Blanco",
+  "type": "module",
+  "bin": {
+    "opencode-usage-balance": "./cli.js"
+  },
+  "exports": {
+    ".": "./src/index.ts",
+    "./server": "./src/server.ts",
+    "./tui": "./src/tui.ts",
+    "./rpc": "./src/rpc.ts",
+    "./gui-experimental": "./dist/gui-experimental.cjs",
+    "./fetch": "./src/fetch.ts",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "cli.js",
+    "src/",
+    "dist/gui-experimental.cjs",
+    "docs",
+    "README.md",
+    "CHANGELOG.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=22.5.0"
+  },
+  "scripts": {
+    "build": "vite build",
+    "build:gui": "vite build",
+    "test": "node --test test/*.test.ts"
+  },
+  "peerDependencies": {
+    "@opencode-ai/plugin": "*",
+    "@opentui/core": "*",
+    "@opentui/solid": "*",
+    "solid-js": "*"
+  },
+  "peerDependenciesMeta": {
+    "@opencode-ai/plugin": {
+      "optional": true
+    },
+    "@opentui/core": {
+      "optional": true
+    },
+    "@opentui/solid": {
+      "optional": true
+    },
+    "solid-js": {
+      "optional": true
+    }
+  },
+  "devDependencies": {
+    "@opencode/plugin": "^2.2.5",
+    "@opencode/theme": "^2.2.5",
+    "solid-js": "^1.9.18",
+    "vite": "^8.3.5",
+    "vite-plugin-solid": "^2.11.15"
+  }
+}

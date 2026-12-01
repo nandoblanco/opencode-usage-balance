@@ -1,0 +1,43 @@
+# Compatibility Guide
+
+Legacy behavior and migration notes for `@nandoblanco/opencode-usage-balance`. The main README documents every currently supported integration; this guide is only needed for the items below.
+
+## Migrating from the Previous Package Identity
+
+The package, CLI executable, server, TUI, RPC, and GUI context IDs were renamed from `opencode-local-usage` to `opencode-usage-balance`:
+
+1. Remove the old plugin entry from `opencode.json(c)` and register the new package name once. Loading both names duplicates commands, panels, and header pills.
+2. Update saved Desktop panel layout references and custom keybindings that used the old `opencode-local-usage` IDs.
+3. `/usage`, the `mod+shift+u` and `mod+alt+u` shortcuts, account configuration, and the cache file are unchanged.
+4. The physical installation folder name does not need to match the package name; no directory move is required.
+
+The Desktop display name is configurable through `options.displayName`; blank or non-string values fall back to the default `Usage Balance`:
+
+```jsonc
+{
+  "$schema": "https://opencode.ai/config.json",
+  "plugins": [
+    {
+      "package": "@nandoblanco/opencode-usage-balance",
+      "options": { "displayName": "Balance" }
+    }
+  ]
+}
+```
+
+## Model Breakdown Adapter
+
+The `Models Usage Breakdown` section (per-model tokens, cache, requests, cost labels, and per-account error state) is produced only by the `usage-api` adapter documented in the README. Timeframes are `today`, `7d`, `30d`, `all`, and `range` with `start` / `end` as `YYYY-MM-DD`. The UI labels (`Today`, `This Week`, `This Month`, `All Time`, `Date Range`) pass the range to the account API as `start` / `end` query values; period boundaries follow the API, not guaranteed calendar semantics.
+
+The other adapters in the README (OpenRouter, DeepSeek, custom JSON, subscriptions) do not produce model breakdowns, and the package has no universal billing export.
+
+## Legacy Path Defaults
+
+Earlier builds resolved configuration through a fixed machine-specific path and stored the cache next to it. That fallback is removed: resolution is explicit path > `OPENCODE_USAGE_CONFIG` > `~/.config/opencode/usage-providers.json`, and the cache always lives at `~/.local/share/opencode/.usage-cache.json`.
+
+## Boundaries
+
+- Subscription adapters depend on local credential file formats and account endpoints that can change at any time.
+- Codex snapshot cards are not live data, and their age is not guaranteed.
+- Account APIs change independently of this package. Cached cards and error cards are not proof of a successful live refresh.
+- Configuration and cache files can contain credentials and balances; keep both private and never commit them.

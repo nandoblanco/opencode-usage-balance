@@ -1,0 +1,11 @@
+node_modules/
+.backups/
+**/.backups/
+.screenshots/
+**/.screenshots/
+*.log
+*.tgz
+.DS_Store
+
+# Private internal notes, never published or committed
+LEGACY-NOTES.md
