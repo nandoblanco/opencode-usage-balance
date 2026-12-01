@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.1.0 (2026-12-01)
 
 - Rewrote `README.md` as provider-neutral documentation covering OpenRouter, DeepSeek, Claude, Codex, Copilot, and NewAPI/custom JSON setup, and moved legacy account and migration notes into `docs/compatibility.md`. Added `docs/` to the published file list. Removed the corrupted `repository` field from `package.json` until a public repository URL exists.
 - Reworded user-visible Desktop command description and search keywords (`src/gui.tsx`), rebuilt `dist/gui-experimental.cjs`.
