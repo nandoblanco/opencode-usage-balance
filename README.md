@@ -1,4 +1,4 @@
-# @nandoblanco/opencode-usage-balance
+# opencode-usage-balance
 
 **Live provider balances and subscription quotas for OpenCode V2**: prepaid credit cards, OAuth quota discovery, a `/usage` dashboard, Desktop panels and header pills, and a standalone CLI, all with zero LLM token cost.
 
