@@ -31,6 +31,15 @@ The `Models Usage Breakdown` section (per-model tokens, cache, requests, cost la
 
 The other adapters in the README (OpenRouter, DeepSeek, custom JSON, subscriptions) do not produce model breakdowns, and the package has no universal billing export.
 
+## Billable Usage vs. Session Context
+
+Every card and model breakdown in `@nandoblanco/opencode-usage-balance` reports independent account billing or subscription quota data, never OpenCode session context size:
+
+- Prepaid and quota adapters (`usage-api`, OpenRouter, DeepSeek, `custom-json`/`newapi`, Claude OAuth, Codex OAuth, and GitHub Copilot) read server-reported balances, rate-limit windows, or per-key usage ledgers directly from their external account endpoints.
+- In `usage-api` model breakdowns, legitimate repeated provider requests across model fallbacks, cache reads/writes, compaction turns, and upstream retries remain part of account spend as returned by the endpoint. Client HTTP retries and timeframe fetches replace previous payloads rather than summing across attempts.
+- When the live Codex endpoint is unavailable, `readLatestCodexRateLimitsFromDisk` reads only the newest `payload.rate_limits` snapshot from local Codex CLI JSONL logs and ignores session token or context fields (`total_token_usage`, `last_token_usage`, `model_context_window`).
+- OpenCode session database analytics and context-window tracking belong to `opencode-token-audit`. Upstream OpenCode context-count fixes (including v2.4.4/v2.4.5 fallback and compaction context corrections) do not alter quota or spend formulas here.
+
 ## Legacy Path Defaults
 
 Earlier builds resolved configuration through a fixed machine-specific path and stored the cache next to it. That fallback is removed: resolution is explicit path > `OPENCODE_USAGE_CONFIG` > `~/.config/opencode/usage-providers.json`, and the cache always lives at `~/.local/share/opencode/.usage-cache.json`.

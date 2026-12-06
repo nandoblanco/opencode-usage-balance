@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.1.1 (2026-12-05)
+
+- Validated OpenCode 2.4.5 billing and quota separation with synthetic tests covering `usage-api` fallbacks, cache/thinking tokens, retries, independent account endpoints, and Codex snapshot fallback, and documented the billable-usage versus session-context boundary in `docs/compatibility.md`. No runtime code or dependency changes were required.
+- Updated the Token Audit README link for the `opencode-token-audit` repository rename.
+
 ## 0.1.0 (2026-12-01)
 
 - Rewrote `README.md` as provider-neutral documentation covering OpenRouter, DeepSeek, Claude, Codex, Copilot, and NewAPI/custom JSON setup, and moved legacy account and migration notes into `docs/compatibility.md`. Added `docs/` to the published file list. Removed the corrupted `repository` field from `package.json` until a public repository URL exists.

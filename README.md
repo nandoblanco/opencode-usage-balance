@@ -16,7 +16,7 @@ Checking provider balances mid-session used to mean leaving the editor:
 2. Cards surface in the `/usage` TUI modal, the Desktop sidebar, panel tab, header pills, and the CLI, backed by a five-minute dashboard cache.
 3. `src/server.ts` exposes one RPC (`UsageRpc.dashboard`) for the Desktop GUI and registers zero agent tools.
 
-Session token analytics are a separate package: [opencode-local-tokens](https://github.com/nandoblanco/opencode-local-tokens) audits per-project and per-tag token consumption from local session records and transcripts. The two packages do not import each other at runtime.
+Session token analytics are a separate package: [opencode-token-audit](https://github.com/nandoblanco/opencode-token-audit) audits per-project and per-tag token consumption from local session records and transcripts. The two packages do not import each other at runtime.
 
 ## Features
 
