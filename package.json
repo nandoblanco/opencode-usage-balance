@@ -18,7 +18,7 @@
   "author": "Fernando Blanco",
   "type": "module",
   "bin": {
-    "opencode-usage-balance": "./cli.js"
+    "opencode-usage-balance": "cli.js"
   },
   "exports": {
     ".": "./src/index.ts",
