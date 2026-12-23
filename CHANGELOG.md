@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.1.2 (2026-12-22)
+
+- Wait for asynchronous session-tab registration before reopening a hidden panel, cancel stale recovery, and bound retries with a user-facing error.
+
+- Register a missing session tab without requesting focus and reopen the selected panel when Desktop 2.4.6 cannot open the side region through `review.toggle`.
+
+- Worked around Desktop 2.4.6 preview sessions (where host `ctx.layout.open` selects the panel tab as `"active"` without opening `#review-panel`) by invoking `review.toggle` only when `#review-panel` is still `aria-hidden="true"` (`src/gui.tsx`, `dist/gui-experimental.cjs`).
+
+- Legacy GUI compatibility is verified through OpenCode Desktop 2.4.6. Desktop 2.6.0 and later require the `plugin.toml` Psychoscript GUI contract; the server and TUI entrypoints remain separate.
+
 ## 0.1.1 (2026-12-05)
 
 - Validated OpenCode 2.4.5 billing and quota separation with synthetic tests covering `usage-api` fallbacks, cache/thinking tokens, retries, independent account endpoints, and Codex snapshot fallback, and documented the billable-usage versus session-context boundary in `docs/compatibility.md`. No runtime code or dependency changes were required.

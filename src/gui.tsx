@@ -8,7 +8,7 @@ import {
   type PanelTab,
   type PluginContext,
 } from "@opencode/plugin/gui";
-import { For, Show, createEffect, createMemo, createSignal, onCleanup } from "solid-js";
+import { For, Show, createComputed, createRoot, createEffect, createMemo, createSignal, onCleanup } from "solid-js";
 import css from "./gui.css?inline";
 import { usageDisplayName } from "./options.ts";
 import {
@@ -148,10 +148,45 @@ function openUsagePanel(ctx: PluginContext) {
     return;
   }
   usageFallbackDialog?.close();
+  const panelKey = `${ctx.id}:usage`;
   try {
     // Always select the tab so it becomes the focused panel even if another
     // panel (search, memory, backups) is already open.
-    ctx.layout.open(`${ctx.id}:usage`, session);
+    ctx.layout.open(panelKey, session);
+    if (
+      typeof document !== "undefined" &&
+      !ctx.layout.narrow?.() &&
+      !ctx.layout.side?.opened?.(session) &&
+      ctx.layout.state?.(panelKey, session) === "active" &&
+      document.getElementById("review-panel")?.getAttribute("aria-hidden") === "true"
+    ) {
+      ctx.commands?.run?.("review.toggle");
+      if (!ctx.layout.side?.opened?.(session) && document.getElementById("review-panel")?.getAttribute("aria-hidden") === "true") {
+        ctx.tabs.open({ server: session.server.id, id: session.id });
+        // Tab registration commits in a Solid transition, not before tabs.open returns.
+        let frames = 60;
+        const debug = false;
+        let cancelled = false;
+        const dispose = createRoot((dispose) => {
+          createComputed(() => {
+            const current = ctx.sessions.current();
+            if (current?.id !== session.id || current.server.id !== session.server.id || ctx.layout.narrow() || ctx.layout.state(panelKey, session) !== "active") cancelled = true;
+          });
+          return dispose;
+        });
+        const reveal = () => {
+          const current = ctx.sessions.current();
+          if (cancelled || current?.id !== session.id || current.server.id !== session.server.id || ctx.layout.narrow?.() || ctx.layout.state(panelKey, session) !== "active") { dispose(); return; }
+          if (ctx.layout.side.opened(session) || document.getElementById("review-panel")?.getAttribute("aria-hidden") !== "true") { dispose(); return; }
+          ctx.layout.open(panelKey, session);
+          if (debug) console.log("[panel-recovery]", { remaining: frames, opened: ctx.layout.side.opened(session) });
+          if (ctx.layout.side.opened(session)) { dispose(); return; }
+          if (--frames) requestAnimationFrame(reveal);
+          else { dispose(); ctx.toast.show({ title: "Unable to open panel", description: "The session tab did not become ready. Try opening the panel again.", variant: "error" }); }
+        };
+        requestAnimationFrame(reveal);
+      }
+    }
   } catch {
     // Layout not ready; leave the panel closed until the next manual open.
   }

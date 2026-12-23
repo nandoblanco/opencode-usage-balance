@@ -2,6 +2,8 @@
 
 **Live provider balances and subscription quotas for OpenCode V2**: prepaid credit cards, OAuth quota discovery, a `/usage` dashboard, Desktop panels and header pills, and a standalone CLI, all with zero LLM token cost.
 
+> **Compatibility notice:** The legacy Electron GUI bundle is verified with OpenCode Desktop 2.4.1 through 2.4.6. OpenCode Desktop 2.6.0 and later require the `plugin.toml` Psychoscript GUI contract and do not load this legacy `.cjs` GUI bundle. The server and TUI entrypoints remain available independently.
+
 ## Background
 
 Checking provider balances mid-session used to mean leaving the editor:
